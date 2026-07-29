@@ -79,7 +79,7 @@ window.addEventListener('scroll', alScroll, { passive: true });
 // 2. Aparición progresiva de los bloques al entrar en pantalla.
 if (!quieto && 'IntersectionObserver' in window) {
   const bloques = document.querySelectorAll(
-    '.card, .navcard, .mod, .person, .doc, .checks li, .modules li, .timeline li, .aliados-logos li, .contact-card, .callout, .cta-box, .faq, .tablewrap, .banner'
+    '.card, .navcard, .mod, .person, .doc, .checks li, .modules li, .timeline li, .aliados-logos li, .speaker-card, .callout, .cta-box, .faq, .tablewrap, .banner, .form-section'
   );
   bloques.forEach((el) => el.classList.add('will-reveal'));
 
@@ -124,6 +124,56 @@ if (cifras.length && !quieto && 'IntersectionObserver' in window) {
   }, { threshold: 0.5 });
 
   cifras.forEach((el) => vigiaCifras.observe(el));
+}
+
+// ── Formulario de postulación (inscripcion.html) ──────────────────
+// Campos condicionales: la beca de movilización sólo aplica fuera de
+// Valdivia, su fundamento sólo si se solicita, y los campos "Otra/Otro"
+// sólo cuando corresponde. Sin JS, estos campos quedan ocultos porque
+// son casos particulares; el resto del formulario funciona igual.
+const formPostulacion = document.getElementById('form-postulacion');
+if (formPostulacion) {
+  const comuna = formPostulacion.querySelector('#comuna');
+  const campoBeca = formPostulacion.querySelector('#campo-beca');
+  const campoFundamento = formPostulacion.querySelector('#campo-beca-fundamento');
+  const fundamentoInput = formPostulacion.querySelector('#beca_fundamento');
+
+  const actualizarBeca = () => {
+    const fueraDeValdivia = comuna.value && comuna.value !== 'Valdivia';
+    campoBeca.hidden = !fueraDeValdivia;
+    if (!fueraDeValdivia) {
+      campoBeca.querySelectorAll('input[name="beca_movilizacion"]').forEach((r) => { r.checked = false; });
+      campoFundamento.hidden = true;
+      fundamentoInput.value = '';
+    }
+  };
+  comuna.addEventListener('change', actualizarBeca);
+  actualizarBeca();
+
+  formPostulacion.querySelectorAll('input[name="beca_movilizacion"]').forEach((radio) => {
+    radio.addEventListener('change', () => {
+      const solicitaBeca = radio.value.startsWith('Sí') && radio.checked;
+      campoFundamento.hidden = !solicitaBeca;
+      if (!solicitaBeca) fundamentoInput.value = '';
+    });
+  });
+
+  // Campos "Otra/Otro" con texto libre.
+  const alternarOtro = (nombreRadio, valorOtro, selectorCampo) => {
+    const campo = formPostulacion.querySelector(selectorCampo);
+    const input = campo.querySelector('input, textarea');
+    formPostulacion.querySelectorAll(`input[name="${nombreRadio}"]`).forEach((radio) => {
+      radio.addEventListener('change', () => {
+        const mostrar = radio.checked && radio.value === valorOtro;
+        if (radio.checked) {
+          campo.hidden = !mostrar;
+          if (!mostrar) input.value = '';
+        }
+      });
+    });
+  };
+  alternarOtro('nacionalidad', 'Otra', '#campo-nacionalidad-otra');
+  alternarOtro('sector_economico', 'Otro', '#campo-sector-otro');
 }
 
 // 4. Botón para volver arriba.
