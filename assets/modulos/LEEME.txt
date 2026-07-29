@@ -1,0 +1,12 @@
+Carpeta para los archivos descargables de cada módulo.
+
+Sugerencia de nombres (el número indica el módulo):
+  m1-presentacion.pdf
+  m1-guia-ejercicios.pdf
+  m1-plantilla.xlsx
+  m2-presentacion.pdf
+  ...
+
+Después de dejar un archivo aquí, enlázalo en material.html
+dentro del <ul class="files"> del módulo que corresponda.
+Las instrucciones están comentadas al inicio de esa sección.

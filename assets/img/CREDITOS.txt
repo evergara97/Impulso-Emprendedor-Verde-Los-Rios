@@ -1,0 +1,43 @@
+CRÉDITOS Y LICENCIAS DE LAS FOTOGRAFÍAS
+=======================================
+Todas provienen de Wikimedia Commons con licencia que permite uso comercial.
+El tema es el CAPITAL NATURAL: bosque, agua, suelo y biodiversidad, no
+localidades concretas.
+
+Salvo la primera (CC0), TODAS EXIGEN ATRIBUCIÓN. El crédito ya está puesto
+bajo cada foto en el sitio (<figcaption>). Si mueves o reutilizas una imagen,
+el crédito debe viajar con ella.
+
+1. capital-natural-helechos.jpg   → index.html (portada)
+   Tema:     Helechos de bosque templado lluvioso (biodiversidad)
+   Original: "Crown Fern. (Blechum discolor) (15614029024).jpg"
+   Autor:    Bernard Spragg, NZ
+   Licencia: CC0 (dominio público) — NO exige atribución
+             https://creativecommons.org/publicdomain/zero/1.0/
+   Fuente:   https://commons.wikimedia.org/wiki/File:Crown_Fern._%28Blechum_discolor%29_%2815614029024%29.jpg
+
+2. agua-bosque.jpg                → inscripcion.html
+   Tema:     Arroyo entre rocas con musgo (agua como servicio ecosistémico)
+   Original: "Karpacz Poland 088 a.jpg"
+   Autor:    Krzysztof Popławski
+   Licencia: CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0
+   Fuente:   https://commons.wikimedia.org/wiki/File:Karpacz_Poland_088_a.jpg
+
+3. suelo-musgo.jpg                → programa.html
+   Tema:     Suelo, musgo y madera muerta (ciclo de nutrientes)
+   Original: "Simonswald, Teichschlucht -- 2025 -- 7659.jpg"
+   Autor:    Dietmar Rabich
+   Licencia: CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0
+   Fuente:   https://commons.wikimedia.org/wiki/File:Simonswald,_Teichschlucht_--_2025_--_7659.jpg
+
+4. bosque-nativo.jpg              → contacto.html
+   Tema:     Interior de bosque nativo de lenga (Nothofagus pumilio)
+   Original: "Torres del Paine, interior bosque.jpg"
+   Autor:    LBM1948
+   Licencia: CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0
+   Fuente:   https://commons.wikimedia.org/wiki/File:Torres_del_Paine,_interior_bosque.jpg
+
+NOTA SOBRE "SHARE-ALIKE" (SA)
+La cláusula SA obliga a compartir con la misma licencia las OBRAS DERIVADAS
+de la foto. No convierte el resto del sitio ni sus textos en CC BY-SA.
+Los recortes hechos aquí son reencuadres simples; el crédito se mantiene.
