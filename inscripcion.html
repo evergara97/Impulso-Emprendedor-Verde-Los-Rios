@@ -31,7 +31,7 @@
       <a href="programa.html">Programa</a>
       <a href="material.html">Material</a>
       <a href="speakers.html">Speakers</a>
-      <a class="btn btn-sm" href="inscripcion.html#postular">Postular</a>
+      <a class="btn btn-sm" href="postular.html">Postular</a>
     </nav>
   </div>
 </header>
@@ -117,234 +117,10 @@
     <div class="cta-box" id="postular">
       <div>
         <h3>Postula al programa</h3>
-        <p>Completa el formulario a continuación. No debería tomarte más de 15 minutos. Revisa antes los requisitos de admisibilidad y la rúbrica de evaluación.</p>
+        <p>La postulación se realiza en el formulario en línea. No debería tomarte más de 15 minutos. Revisa antes los requisitos de admisibilidad y la rúbrica de evaluación.</p>
       </div>
-      <a class="btn btn-lg" href="#form-postulacion">Ir al formulario ↓</a>
+      <a class="btn btn-lg" href="postular.html">Ir al formulario de postulación →</a>
     </div>
-
-    <form name="postulacion" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/gracias.html" class="apply-form" id="form-postulacion">
-      <input type="hidden" name="form-name" value="postulacion">
-      <p class="hp-field" hidden>
-        <label>No completar este campo si eres una persona
-          <input name="bot-field" tabindex="-1" autocomplete="off">
-        </label>
-      </p>
-
-      <p class="note">Los campos marcados con <span aria-hidden="true">*</span> son obligatorios.</p>
-
-      <fieldset class="form-section">
-        <legend>1 · Identificación del postulante</legend>
-
-        <div class="form-grid">
-          <div class="field">
-            <label for="nombre_completo">Nombre completo <span aria-hidden="true">*</span></label>
-            <input type="text" id="nombre_completo" name="nombre_completo" autocomplete="name" required>
-          </div>
-          <div class="field">
-            <label for="rut">RUT <span aria-hidden="true">*</span></label>
-            <input type="text" id="rut" name="rut" placeholder="11111111-1" required>
-          </div>
-        </div>
-
-        <fieldset class="field">
-          <legend>Nacionalidad <span aria-hidden="true">*</span></legend>
-          <div class="radio-group">
-            <label class="radio-option"><input type="radio" name="nacionalidad" value="Chileno(a)" required> Chileno(a)</label>
-            <label class="radio-option"><input type="radio" name="nacionalidad" value="Otra" required> Otra</label>
-          </div>
-          <div class="field other-field" id="campo-nacionalidad-otra" hidden>
-            <label for="nacionalidad_otra">Indica tu nacionalidad</label>
-            <input type="text" id="nacionalidad_otra" name="nacionalidad_otra">
-          </div>
-        </fieldset>
-
-        <div class="form-grid">
-          <div class="field">
-            <label for="fecha_nacimiento">Fecha de nacimiento <span aria-hidden="true">*</span></label>
-            <input type="date" id="fecha_nacimiento" name="fecha_nacimiento" autocomplete="bday" required>
-          </div>
-          <fieldset class="field">
-            <legend>Género <span aria-hidden="true">*</span></legend>
-            <div class="radio-group">
-              <label class="radio-option"><input type="radio" name="genero" value="Mujer" required> Mujer</label>
-              <label class="radio-option"><input type="radio" name="genero" value="Hombre" required> Hombre</label>
-              <label class="radio-option"><input type="radio" name="genero" value="Prefiero no decirlo" required> Prefiero no decirlo</label>
-            </div>
-          </fieldset>
-        </div>
-
-        <div class="form-grid">
-          <div class="field">
-            <label for="email">Correo electrónico <span aria-hidden="true">*</span></label>
-            <input type="email" id="email" name="email" autocomplete="email" required>
-          </div>
-          <div class="field">
-            <label for="telefono">Teléfono de contacto <span aria-hidden="true">*</span></label>
-            <input type="tel" id="telefono" name="telefono" autocomplete="tel" required>
-          </div>
-        </div>
-
-        <div class="field">
-          <label for="comuna">Comuna de residencia <span aria-hidden="true">*</span></label>
-          <select id="comuna" name="comuna" required>
-            <option value="" selected disabled>Selecciona tu comuna</option>
-            <option>Corral</option>
-            <option>Futrono</option>
-            <option>La Unión</option>
-            <option>Lago Ranco</option>
-            <option>Lanco</option>
-            <option>Los Lagos</option>
-            <option>Máfil</option>
-            <option>Paillaco</option>
-            <option>Panguipulli</option>
-            <option>Río Bueno</option>
-            <option>San José de la Mariquina</option>
-            <option>Valdivia</option>
-            <option value="Otra (fuera de la Región de Los Ríos)">Otra (fuera de la Región de Los Ríos)</option>
-          </select>
-        </div>
-
-        <fieldset class="field">
-          <legend>Vínculo con la Región de Los Ríos <span aria-hidden="true">*</span></legend>
-          <div class="radio-group">
-            <label class="radio-option"><input type="radio" name="vinculo_region" value="Resido en la Región de Los Ríos" required> Resido en la Región de Los Ríos</label>
-            <label class="radio-option"><input type="radio" name="vinculo_region" value="Mi emprendimiento se desarrolla en la Región de Los Ríos, aunque no resida en ella" required> Mi emprendimiento se desarrolla en la Región de Los Ríos, aunque no resida en ella</label>
-            <label class="radio-option"><input type="radio" name="vinculo_region" value="Ambas" required> Ambas</label>
-          </div>
-        </fieldset>
-      </fieldset>
-
-      <fieldset class="form-section">
-        <legend>2 · Datos del emprendimiento</legend>
-
-        <div class="form-grid">
-          <div class="field">
-            <label for="nombre_emprendimiento">Razón social o nombre del emprendimiento <span aria-hidden="true">*</span></label>
-            <input type="text" id="nombre_emprendimiento" name="nombre_emprendimiento" required>
-          </div>
-          <div class="field">
-            <label for="rut_empresa">RUT de la empresa <span aria-hidden="true">*</span></label>
-            <span class="hint">Si no tienes, completa con tu RUT personal.</span>
-            <input type="text" id="rut_empresa" name="rut_empresa" required>
-          </div>
-        </div>
-
-        <fieldset class="field">
-          <legend>Estado de formalización del emprendimiento <span aria-hidden="true">*</span></legend>
-          <div class="radio-group">
-            <label class="radio-option"><input type="radio" name="estado_formalizacion" value="No formalizado (idea de negocio o emprendimiento en etapa temprana, sin inicio de actividades)" required> No formalizado (idea de negocio o emprendimiento en etapa temprana, sin inicio de actividades)</label>
-            <label class="radio-option"><input type="radio" name="estado_formalizacion" value="Formalizado — hasta 6 años desde el inicio de actividades" required> Formalizado — hasta 6 años desde el inicio de actividades</label>
-            <label class="radio-option"><input type="radio" name="estado_formalizacion" value="Formalizado — más de 6 años desde el inicio de actividades" required> Formalizado — más de 6 años desde el inicio de actividades</label>
-          </div>
-        </fieldset>
-
-        <fieldset class="field">
-          <legend>Ventas anuales de la empresa (si corresponde) <span aria-hidden="true">*</span></legend>
-          <div class="radio-group">
-            <label class="radio-option"><input type="radio" name="ventas_anuales" value="No aplica (aún sin ventas o persona natural)" required> No aplica (aún sin ventas o persona natural)</label>
-            <label class="radio-option"><input type="radio" name="ventas_anuales" value="Menos de $800.000.000 anuales" required> Menos de $800.000.000 anuales</label>
-            <label class="radio-option"><input type="radio" name="ventas_anuales" value="$800.000.000 o más anuales" required> $800.000.000 o más anuales</label>
-          </div>
-        </fieldset>
-
-        <fieldset class="field">
-          <legend>Sector económico del emprendimiento <span aria-hidden="true">*</span></legend>
-          <div class="radio-group">
-            <label class="radio-option"><input type="radio" name="sector_economico" value="Turismo de naturaleza" required> Turismo de naturaleza</label>
-            <label class="radio-option"><input type="radio" name="sector_economico" value="Economía circular" required> Economía circular</label>
-            <label class="radio-option"><input type="radio" name="sector_economico" value="Agroalimentación sostenible" required> Agroalimentación sostenible</label>
-            <label class="radio-option"><input type="radio" name="sector_economico" value="Bioeconomía" required> Bioeconomía</label>
-            <label class="radio-option"><input type="radio" name="sector_economico" value="Restauración ecológica" required> Restauración ecológica</label>
-            <label class="radio-option"><input type="radio" name="sector_economico" value="Soluciones basadas en la naturaleza" required> Soluciones basadas en la naturaleza</label>
-            <label class="radio-option"><input type="radio" name="sector_economico" value="Uso eficiente de recursos" required> Uso eficiente de recursos</label>
-            <label class="radio-option"><input type="radio" name="sector_economico" value="Servicios ecosistémicos" required> Servicios ecosistémicos</label>
-            <label class="radio-option"><input type="radio" name="sector_economico" value="Otro" required> Otro</label>
-          </div>
-          <div class="field other-field" id="campo-sector-otro" hidden>
-            <label for="sector_otro">Indica el sector</label>
-            <input type="text" id="sector_otro" name="sector_otro">
-          </div>
-        </fieldset>
-
-        <div class="field">
-          <label for="descripcion_emprendimiento">Breve descripción del emprendimiento <span aria-hidden="true">*</span></label>
-          <span class="hint">Describe tu producto o servicio, el problema o necesidad que aborda y a quién está dirigido.</span>
-          <textarea id="descripcion_emprendimiento" name="descripcion_emprendimiento" required></textarea>
-        </div>
-      </fieldset>
-
-      <fieldset class="form-section">
-        <legend>3 · Capital natural, innovación y motivación</legend>
-
-        <div class="field">
-          <label for="capital_natural_integracion">¿De qué manera tu emprendimiento integra, protege o pone en valor el capital natural del territorio? <span aria-hidden="true">*</span></label>
-          <span class="hint">Uso sostenible de recursos naturales, protección de biodiversidad o ecosistemas, valorización de servicios ecosistémicos. Indica si es un elemento central de tu modelo de negocio o un aspecto secundario.</span>
-          <textarea id="capital_natural_integracion" name="capital_natural_integracion" required></textarea>
-        </div>
-
-        <div class="field">
-          <label for="diferenciacion_innovacion">¿Qué elementos diferencian tu emprendimiento de otras soluciones existentes y qué potencial de crecimiento o escalabilidad identificas? <span aria-hidden="true">*</span></label>
-          <textarea id="diferenciacion_innovacion" name="diferenciacion_innovacion" required></textarea>
-        </div>
-
-        <div class="field">
-          <label for="entiende_capital_natural">¿Qué entiendes por "capital natural" y qué te motiva a incorporarlo en tu emprendimiento? <span aria-hidden="true">*</span></label>
-          <textarea id="entiende_capital_natural" name="entiende_capital_natural" required></textarea>
-        </div>
-
-        <div class="field">
-          <label for="motivacion_programa">¿Por qué deseas participar en este programa de formación y cómo crees que puede aportar al desarrollo de tu emprendimiento? <span aria-hidden="true">*</span></label>
-          <textarea id="motivacion_programa" name="motivacion_programa" required></textarea>
-        </div>
-
-        <div class="field">
-          <label for="practicas_asg">¿Tu emprendimiento incorpora prácticas ambientales, sociales y/o de gobernanza de impacto positivo? <span aria-hidden="true">*</span></label>
-          <span class="hint">Por ejemplo, uso responsable de recursos, prácticas laborales inclusivas, transparencia en la gestión. Fundamenta tu respuesta.</span>
-          <textarea id="practicas_asg" name="practicas_asg" required></textarea>
-        </div>
-      </fieldset>
-
-      <fieldset class="form-section">
-        <legend>4 · Disponibilidad, equidad de género y becas de movilización</legend>
-
-        <fieldset class="field">
-          <legend>¿Puedes comprometer tu asistencia presencial a al menos el 90% de las 10 sesiones del programa, los días sábado en Valdivia? <span aria-hidden="true">*</span></legend>
-          <div class="radio-group">
-            <label class="radio-option"><input type="radio" name="disponibilidad" value="Sí, puedo asistir presencialmente" required> Sí, puedo asistir presencialmente</label>
-            <label class="radio-option"><input type="radio" name="disponibilidad" value="Podría asistir si cuento con una beca de movilización" required> Podría asistir si cuento con una beca de movilización</label>
-            <label class="radio-option"><input type="radio" name="disponibilidad" value="No podría asistir" required> No podría asistir</label>
-          </div>
-        </fieldset>
-
-        <fieldset class="field" id="campo-beca" hidden>
-          <legend>Si resides fuera de Valdivia y necesitas apoyo para financiar tu traslado, ¿solicitas una beca de movilización?</legend>
-          <div class="radio-group">
-            <label class="radio-option"><input type="radio" name="beca_movilizacion" value="Sí, la solicito y la fundamento a continuación"> Sí, la solicito y la fundamento a continuación</label>
-            <label class="radio-option"><input type="radio" name="beca_movilizacion" value="No la requiero"> No la requiero</label>
-          </div>
-          <div class="field other-field" id="campo-beca-fundamento" hidden>
-            <label for="beca_fundamento">Fundamenta tu solicitud de beca de movilización</label>
-            <span class="hint">Comuna de origen, medio de transporte habitual, costo estimado del traslado.</span>
-            <textarea id="beca_fundamento" name="beca_fundamento"></textarea>
-          </div>
-        </fieldset>
-
-        <fieldset class="field">
-          <legend>¿El emprendimiento es liderado por una mujer o cuenta con liderazgo femenino relevante en la toma de decisiones? <span aria-hidden="true">*</span></legend>
-          <span class="hint">Titularidad, sociedad mayoritaria o representación legal.</span>
-          <div class="radio-group">
-            <label class="radio-option"><input type="radio" name="liderazgo_femenino" value="Sí" required> Sí</label>
-            <label class="radio-option"><input type="radio" name="liderazgo_femenino" value="No" required> No</label>
-          </div>
-        </fieldset>
-      </fieldset>
-
-      <div class="form-submit">
-        <p class="note">Al enviar, aceptas que esta información sea utilizada exclusivamente para evaluar tu postulación según la rúbrica del programa.</p>
-        <button type="submit" class="btn btn-lg">Enviar postulación</button>
-      </div>
-    </form>
-
     <p class="note center">¿Quieres conocer a los speakers antes de postular? <a href="speakers.html">Revisa quiénes participarán</a>.</p>
 
     <h2 class="sub" id="preguntas">Preguntas frecuentes</h2>
@@ -433,16 +209,30 @@
       <b>Impulso Emprendedor Verde Los Ríos</b>
       <p>Programa de formación en capital natural para el emprendimiento regional.<br>Universidad San Sebastián · Viraliza Formación, Corfo.</p>
     </div>
-    <nav>
-      <a href="index.html">Inicio</a>
-      <a href="inscripcion.html">Inscripción</a>
-      <a href="programa.html">Programa</a>
-      <a href="material.html">Material</a>
-      <a href="speakers.html">Speakers</a>
-    </nav>
+    <div class="foot-social-block">
+      <span class="foot-social-t">Síguenos</span>
+      <!-- TODO: reemplazar por las cuentas reales de Instagram y TikTok, y el correo de contacto -->
+      <ul class="foot-social">
+        <li>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 4c.3 2 1.8 3.6 4 4"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="mailto:contacto@impulsoemprendedorlr.cl" aria-label="Escríbenos por correo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg>
+          </a>
+        </li>
+      </ul>
+    </div>
   </div>
   <div class="wrap foot-legal">
-    <p>Agosto 2026 – Mayo 2027 · Región de Los Ríos, Chile</p>
+    <p>© 2026 Universidad San Sebastián · Agosto 2026 – Mayo 2027 · Región de Los Ríos, Chile</p>
   </div>
 </footer>
 
