@@ -5,8 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Página no encontrada — Impulso Emprendedor Verde Los Ríos</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="styles.css">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+<link rel="preload" href="/assets/fonts/poppins-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logos/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/logos/logo-iev-icon.png">
+<meta name="theme-color" content="#f4f1e9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101613" media="(prefers-color-scheme: dark)">
 </head>
 <body>
 
@@ -14,23 +18,22 @@
 
 <header class="nav" id="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="index.html">
-      <span class="brand-mark" aria-hidden="true"></span>
-      <span class="brand-txt">
-        <strong>Impulso Emprendedor Verde</strong>
-        <em>Los Ríos</em>
-      </span>
+    <a class="brand" href="/index.html" aria-label="Impulso Emprendedor Verde Los Ríos — inicio">
+      <picture>
+        <source srcset="/assets/logos/logo-iev-dark.webp" media="(prefers-color-scheme: dark)">
+        <img class="brand-logo" src="/assets/logos/logo-iev.webp" width="400" height="174" alt="Impulso Emprendedor Verde Los Ríos">
+      </picture>
     </a>
     <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
       <span></span><span></span><span></span>
     </button>
     <nav class="menu" id="menu">
-      <a href="index.html">Inicio</a>
-      <a href="inscripcion.html">Inscripción</a>
-      <a href="programa.html">Programa</a>
-      <a href="material.html">Material</a>
-      <a href="speakers.html">Speakers</a>
-      <a class="btn btn-sm" href="inscripcion.html#postular">Postular</a>
+      <a href="/index.html">Inicio</a>
+      <a href="/inscripcion.html">Inscripción</a>
+      <a href="/programa.html">Programa</a>
+      <a href="/material.html">Material</a>
+      <a href="/equipo.html">Equipo</a>
+      <a class="btn btn-sm" href="#ENLACE_FORMULARIO_POSTULACION" target="_blank" rel="noopener">Postular</a>
     </nav>
   </div>
 </header>
@@ -48,8 +51,8 @@
 <section class="sec">
   <div class="wrap">
     <nav class="pager">
-      <a href="index.html">← Inicio</a>
-      <a href="speakers.html">Speakers →</a>
+      <a href="/index.html">← Inicio</a>
+      <a href="/equipo.html">Equipo →</a>
     </nav>
   </div>
 </section>
@@ -64,22 +67,22 @@
 <footer class="foot">
   <div class="wrap foot-in">
     <div>
-      <b>Impulso Emprendedor Verde Los Ríos</b>
+      <img class="foot-logo" src="/assets/logos/logo-iev-dark.webp" width="400" height="174" alt="Impulso Emprendedor Verde Los Ríos" loading="lazy">
       <p>Programa de formación en capital natural para el emprendimiento regional.<br>Universidad San Sebastián · Viraliza Formación, Corfo.</p>
     </div>
     <nav>
-      <a href="index.html">Inicio</a>
-      <a href="inscripcion.html">Inscripción</a>
-      <a href="programa.html">Programa</a>
-      <a href="material.html">Material</a>
-      <a href="speakers.html">Speakers</a>
+      <a href="/index.html">Inicio</a>
+      <a href="/inscripcion.html">Inscripción</a>
+      <a href="/programa.html">Programa</a>
+      <a href="/material.html">Material</a>
+      <a href="/equipo.html">Equipo</a>
     </nav>
   </div>
   <div class="wrap foot-legal">
-    <p>Agosto 2026 – Mayo 2027 · Región de Los Ríos, Chile</p>
+    <p>Enero – Julio 2027 · Región de Los Ríos, Chile</p>
   </div>
 </footer>
 
-<script src="script.js"></script>
+<script src="/script.js"></script>
 </body>
 </html>

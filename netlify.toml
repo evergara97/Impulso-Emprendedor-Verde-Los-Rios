@@ -7,3 +7,43 @@
     X-Frame-Options = "DENY"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# Caché en el navegador. Netlify revalida el HTML, CSS y JS en cada visita
+# (por defecto), así los cambios se ven al instante; las fuentes y las imágenes
+# casi no cambian y se guardan para ahorrar ancho de banda del plan gratuito.
+# Si reemplazas una imagen, súbela con otro nombre para que se vea de inmediato.
+[[headers]]
+  for = "/assets/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/assets/logos/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+# La antigua página de speakers ahora es la página de equipo
+[[redirects]]
+  from = "/speakers.html"
+  to = "/equipo.html"
+  status = 301
+
+# "publish = ." sube todo el repositorio. Estas carpetas son de trabajo
+# interno y no deben quedar accesibles en el sitio público.
+[[redirects]]
+  from = "/assets/docs/dctos_referencias/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/assets/docs/google_forms/*"
+  to = "/404.html"
+  status = 404
+  force = true

@@ -5,8 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Programa — Impulso Emprendedor Verde Los Ríos</title>
 <meta name="description" content="Los 10 módulos del programa de formación en capital natural: contenidos, fechas, relatores, hitos del proyecto y equipo docente. 40 horas lectivas presenciales en Valdivia.">
+<link rel="preload" href="assets/fonts/poppins-latin-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/logos/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/logos/logo-iev-icon.png">
+<meta name="theme-color" content="#f4f1e9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101613" media="(prefers-color-scheme: dark)">
 </head>
 <body>
 
@@ -15,12 +19,11 @@
 <!-- ══════════ NAVEGACIÓN (igual en las 5 páginas) ══════════ -->
 <header class="nav" id="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="index.html">
-      <span class="brand-mark" aria-hidden="true"></span>
-      <span class="brand-txt">
-        <strong>Impulso Emprendedor Verde</strong>
-        <em>Los Ríos</em>
-      </span>
+    <a class="brand" href="index.html" aria-label="Impulso Emprendedor Verde Los Ríos — inicio">
+      <picture>
+        <source srcset="assets/logos/logo-iev-dark.webp" media="(prefers-color-scheme: dark)">
+        <img class="brand-logo" src="assets/logos/logo-iev.webp" width="400" height="174" alt="Impulso Emprendedor Verde Los Ríos">
+      </picture>
     </a>
     <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
       <span></span><span></span><span></span>
@@ -30,8 +33,8 @@
       <a href="inscripcion.html">Inscripción</a>
       <a class="active" aria-current="page" href="programa.html">Programa</a>
       <a href="material.html">Material</a>
-      <a href="speakers.html">Speakers</a>
-      <a class="btn btn-sm" href="inscripcion.html#postular">Postular</a>
+      <a href="equipo.html">Equipo</a>
+      <a class="btn btn-sm" href="#ENLACE_FORMULARIO_POSTULACION" target="_blank" rel="noopener">Postular</a>
     </nav>
   </div>
 </header>
@@ -50,7 +53,10 @@
   <div class="wrap">
 
     <figure class="banner">
-      <img src="assets/img/suelo-musgo.jpg" width="1700" height="444" loading="lazy" alt="Suelo de bosque cubierto de musgo con un tronco caído en descomposición">
+      <picture>
+        <source type="image/webp" srcset="assets/img/suelo-musgo-800.webp 800w, assets/img/suelo-musgo.webp 1700w" sizes="(max-width:1168px) 94vw, 1072px">
+        <img src="assets/img/suelo-musgo.jpg" width="1700" height="444" decoding="async" alt="Suelo de bosque cubierto de musgo con un tronco caído en descomposición">
+      </picture>
     </figure>
 
     <div class="facts">
@@ -62,76 +68,70 @@
 
     <ol class="modules">
       <li>
-        <div class="m-head"><span class="m-num">01</span><h3>Introducción al Capital Natural y la Economía de la Naturaleza</h3><time>Sáb 05 dic 2026</time></div>
+        <div class="m-head"><span class="m-num">01</span><h3>Introducción al Capital Natural y la Economía de la Naturaleza</h3><time>Sáb 20 mar 2027</time></div>
         <p>Concepto de capital natural y servicios ecosistémicos, cascada de servicios ecosistémicos, límites planetarios y enfoque de economía naturaleza-positiva. Exposición conceptual y análisis de casos.</p>
         <p class="m-meta">4 h lectivas + 1 h no lectiva · Germán Hernández Soto</p>
       </li>
       <li>
-        <div class="m-head"><span class="m-num">02</span><h3>Base Biofísica del Capital Natural y Desarrollo Territorial</h3><time>Sáb 12 dic 2026</time></div>
+        <div class="m-head"><span class="m-num">02</span><h3>Base Biofísica del Capital Natural y Desarrollo Territorial</h3><time>Sáb 03 abr 2027</time></div>
         <p>Sistemas socioecológicos, biodiversidad, cuencas, suelos, bosques y recursos hídricos, y su relación con el desarrollo territorial y la toma de decisiones productivas. Incluye revisión de información territorial.</p>
-        <p class="m-meta">4 h lectivas + 1 h no lectiva · Ana Araos Carvacho</p>
+        <p class="m-meta">4 h lectivas + 1 h no lectiva · Ana Luisa Araos Carvacho</p>
       </li>
       <li>
-        <div class="m-head"><span class="m-num">03</span><h3>Riesgos y Oportunidades Empresariales Asociados al Capital Natural</h3><time>Sáb 19 dic 2026</time></div>
+        <div class="m-head"><span class="m-num">03</span><h3>Riesgos y Oportunidades Empresariales Asociados al Capital Natural</h3><time>Sáb 10 abr 2027</time></div>
         <p>Dependencias empresariales de los servicios ecosistémicos y riesgos físicos, regulatorios, reputacionales y financieros asociados a su degradación. Oportunidades de innovación, adaptación y generación de valor.</p>
-        <p class="m-meta">4 h lectivas + 1 h no lectiva · Relator/a por confirmar</p>
+        <p class="m-meta">4 h lectivas + 1 h no lectiva · Víctor Caro Castro</p>
       </li>
       <li>
-        <div class="m-head"><span class="m-num">04</span><h3>Medición de Impactos y Dependencias</h3><time>Sáb 09 ene 2027</time></div>
+        <div class="m-head"><span class="m-num">04</span><h3>Medición de Impactos y Dependencias</h3><time>Sáb 17 abr 2027</time></div>
         <p>Indicadores de capital natural, métricas de impacto ambiental e introducción al Natural Capital Protocol aplicado a negocios, con un ejercicio práctico de evaluación simplificada.</p>
         <p class="m-meta">4 h lectivas + 1 h no lectiva · Matías Urrutia Correa</p>
       </li>
       <li>
-        <div class="m-head"><span class="m-num">05</span><h3>Valoración del Capital Natural</h3><time>Sáb 16 ene 2027</time></div>
+        <div class="m-head"><span class="m-num">05</span><h3>Valoración del Capital Natural</h3><time>Sáb 24 abr 2027</time></div>
         <p>Valoración económica de ecosistemas, externalidades ambientales y costos ocultos de la degradación. Ejercicio práctico de valoración económica simplificada aplicado al propio emprendimiento.</p>
         <p class="m-meta">4 h lectivas + 1 h no lectiva · Germán Hernández Soto</p>
       </li>
       <li>
-        <div class="m-head"><span class="m-num">06</span><h3>Innovación Basada en la Naturaleza</h3><time>Sáb 23 ene 2027</time></div>
+        <div class="m-head"><span class="m-num">06</span><h3>Innovación Basada en la Naturaleza</h3><time>Sáb 08 may 2027</time></div>
         <p>Soluciones basadas en la naturaleza, biomímesis y bioeconomía. Revisión de casos de innovación sostenible y actividad práctica de ideación de soluciones naturaleza-positivas.</p>
-        <p class="m-meta">4 h lectivas + 1 h no lectiva · Relator/a por confirmar</p>
+        <p class="m-meta">4 h lectivas + 1 h no lectiva · Xaviera De La Vega</p>
       </li>
       <li>
-        <div class="m-head"><span class="m-num">07</span><h3>Capital Natural para Modelos de Negocio</h3><time>Sáb 30 ene 2027</time></div>
+        <div class="m-head"><span class="m-num">07</span><h3>Capital Natural para Modelos de Negocio</h3><time>Sáb 15 may 2027</time></div>
         <p>Modelos regenerativos, turismo de naturaleza, cadenas de valor sostenibles y productos basados en biodiversidad. Estrategias de monetización, crecimiento e indicadores de impacto ambiental y económico.</p>
-        <p class="m-meta">4 h lectivas + 1 h no lectiva · Ana Araos Carvacho</p>
+        <p class="m-meta">4 h lectivas + 1 h no lectiva · Ana Luisa Araos Carvacho</p>
       </li>
       <li>
-        <div class="m-head"><span class="m-num">08</span><h3>Finanzas e Inversión para Proyectos con Enfoque en Naturaleza</h3><time>Sáb 06 feb 2027</time></div>
+        <div class="m-head"><span class="m-num">08</span><h3>Finanzas e Inversión para Proyectos con Enfoque en Naturaleza</h3><time>Sáb 29 may 2027</time></div>
         <p>Financiamiento público y privado, finanzas verdes, inversión de impacto y mecanismos de financiamiento para conservación, junto al marco normativo ambiental relevante.</p>
-        <p class="m-meta">4 h lectivas + 1 h no lectiva · Relator/a por confirmar</p>
+        <p class="m-meta">4 h lectivas + 1 h no lectiva · Ricardo Labbé</p>
       </li>
       <li>
-        <div class="m-head"><span class="m-num">09</span><h3>Diseño de Proyectos de Innovación en Capital Natural</h3><time>Sáb 13 feb 2027</time></div>
+        <div class="m-head"><span class="m-num">09</span><h3>Diseño de Proyectos de Innovación en Capital Natural</h3><time>Sáb 05 jun 2027</time></div>
         <p>Formulación de proyectos, definición de objetivos, indicadores de impacto ambiental, estrategia de implementación y alianzas. Trabajo guiado sobre un proyecto aplicable al propio emprendimiento.</p>
-        <p class="m-meta">4 h lectivas + 1 h no lectiva · Relator/a por confirmar</p>
+        <p class="m-meta">4 h lectivas + 1 h no lectiva · Felipe Wolff</p>
       </li>
       <li>
-        <div class="m-head"><span class="m-num">10</span><h3>Presentación de Proyectos y Demo Day</h3><time>Sáb 20 feb 2027</time></div>
+        <div class="m-head"><span class="m-num">10</span><h3>Presentación de Proyectos y Demo Day</h3><time>Sáb 12 jun 2027</time></div>
         <p>Técnicas de pitch, comunicación de impacto ambiental y económico, y buenas prácticas para presentar iniciativas de innovación sostenible. Presentaciones tipo Demo Day con retroalimentación de un panel de especialistas.</p>
-        <p class="m-meta">4 h lectivas + 1 h no lectiva · Panel de expertos</p>
+        <p class="m-meta">4 h lectivas + 1 h no lectiva · Panel de expertos · Cristian Wiegand Mejías</p>
       </li>
     </ol>
 
     <h2 class="sub">Hitos del programa</h2>
     <ul class="timeline">
-      <li><time>Sáb 05 sep 2026</time><div><b>Actividad de lanzamiento</b><p>Apertura presencial del programa: objetivos, etapas, actores y metodología.</p></div></li>
-      <li><time>Sep – Nov 2026</time><div><b>Difusión y convocatoria</b><p>Llamado abierto regional y proceso de postulación en línea.</p></div></li>
-      <li><time>Nov 2026</time><div><b>Diagnóstico ex ante</b><p>Encuesta diagnóstica inicial de conocimientos y necesidades de los/as participantes.</p></div></li>
-      <li><time>Dic 2026 – Feb 2027</time><div><b>Ejecución de los 10 módulos</b><p>Sesiones presenciales de los sábados en Valdivia.</p></div></li>
-      <li><time>Feb – Mar 2027</time><div><b>Diagnóstico ex post y satisfacción</b><p>Medición de cambios en conocimientos y evaluación de la experiencia formativa (NPS).</p></div></li>
-      <li><time>Sáb 10 abr 2027</time><div><b>Ceremonia de cierre</b><p>Entrega de certificaciones y comunicación de resultados del programa.</p></div></li>
+      <li><time>Ene 2027</time><div><b>Actividad de inicio y apertura de la convocatoria</b><p>Presentación del programa y apertura del formulario de postulación en línea.</p></div></li>
+      <li><time>Feb – Mar 2027</time><div><b>Cierre de postulaciones y selección</b><p>Revisión de admisibilidad, evaluación con la rúbrica y selección de hasta 35 participantes. Fechas por confirmar.</p></div></li>
+      <li><time>Mar 2027</time><div><b>Diagnóstico ex ante</b><p>Diagnóstico inicial de conocimientos y de la incorporación del capital natural en cada emprendimiento.</p></div></li>
+      <li><time>20 mar – 12 jun 2027</time><div><b>Ejecución de los 10 módulos</b><p>Sesiones presenciales de los sábados en Valdivia.</p></div></li>
+      <li><time>Sáb 12 jun 2027</time><div><b>Demo Day</b><p>Presentación de los proyectos ante un panel de especialistas.</p></div></li>
+      <li><time>Jun 2027</time><div><b>Diagnóstico ex post y satisfacción</b><p>Medición del progreso respecto del diagnóstico inicial y encuesta de satisfacción (NPS).</p></div></li>
+      <li><time>Jul 2027</time><div><b>Cierre y certificación</b><p>Entrega de certificados a quienes cumplan el 90% de asistencia y difusión de resultados. Fecha por confirmar.</p></div></li>
     </ul>
 
     <h2 class="sub">Equipo del programa</h2>
-    <div class="team">
-      <div class="person"><b>Eduardo Vergara Flores</b><span>Coordinador del proyecto</span></div>
-      <div class="person"><b>Lisandro Roco</b><span>Director alterno</span></div>
-      <div class="person"><b>Germán Hernández Soto</b><span>Economista · Capital natural y servicios ecosistémicos</span></div>
-      <div class="person"><b>Ana Luisa Araos Carvacho</b><span>Economista ecológica e ingeniera forestal</span></div>
-      <div class="person"><b>Matías Urrutia Correa</b><span>Economista · Valoración de capital natural</span></div>
-      <div class="person"><b>Constanza Versin</b><span>Asesora técnica · Diagnóstico y evaluación</span></div>
-    </div>
+    <p class="note">Conoce a los docentes de cada módulo, los temas que abordan y al equipo de coordinación en la página de <a href="equipo.html">Equipo</a>.</p>
 
     <nav class="pager">
       <a href="inscripcion.html">← Inscripción</a>
@@ -149,47 +149,58 @@
     <p class="aliados-sub">Organizaciones con compromiso formal de colaboración en la difusión, convocatoria y ejecución del programa.</p>
     <ul class="aliados-logos">
       <li>
-        <img src="assets/logos/uss.png" alt="Universidad San Sebastián" title="Universidad San Sebastián" loading="lazy">
+        <img src="assets/logos/uss.webp" decoding="async" alt="Universidad San Sebastián" title="Universidad San Sebastián" loading="lazy">
         <span>Universidad San Sebastián</span>
       </li>
       <li>
-        <img src="assets/logos/cecs.png" alt="CECs — Centro de Estudios Científicos" title="CECs — Centro de Estudios Científicos" loading="lazy">
+        <img src="assets/logos/cecs.webp" decoding="async" alt="CECs — Centro de Estudios Científicos" title="CECs — Centro de Estudios Científicos" loading="lazy">
         <span>Centro de Estudios Científicos</span>
       </li>
       <li>
-        <img src="assets/logos/infor.png" alt="INFOR — Instituto Forestal" title="INFOR — Instituto Forestal" loading="lazy">
+        <img src="assets/logos/infor.webp" decoding="async" alt="INFOR — Instituto Forestal" title="INFOR — Instituto Forestal" loading="lazy">
         <span>Instituto Forestal (INFOR)</span>
       </li>
       <li>
-        <img src="assets/logos/sernatur.png" alt="SERNATUR — Servicio Nacional de Turismo" title="SERNATUR — Servicio Nacional de Turismo" loading="lazy">
+        <img src="assets/logos/sernatur.webp" decoding="async" alt="SERNATUR — Servicio Nacional de Turismo" title="SERNATUR — Servicio Nacional de Turismo" loading="lazy">
         <span>Servicio Nacional de Turismo</span>
       </li>
       <li>
-        <img src="assets/logos/arauco.png" alt="ARAUCO" title="ARAUCO" loading="lazy">
+        <img src="assets/logos/arauco.webp" decoding="async" alt="ARAUCO" title="ARAUCO" loading="lazy">
         <span>ARAUCO</span>
       </li>
       <li>
-        <img src="assets/logos/saval.png" alt="SAVAL — Sociedad Agrícola y Ganadera de la Región de Los Ríos" title="SAVAL — Sociedad Agrícola y Ganadera de la Región de Los Ríos" loading="lazy">
+        <img src="assets/logos/saval.webp" decoding="async" alt="SAVAL — Sociedad Agrícola y Ganadera de la Región de Los Ríos" title="SAVAL — Sociedad Agrícola y Ganadera de la Región de Los Ríos" loading="lazy">
         <span>Soc. Agrícola y Ganadera de Los Ríos</span>
       </li>
       <li>
-        <img src="assets/logos/codeproval.png" alt="CODEPROVAL — Corporación para el Desarrollo de la Región de Los Ríos" title="CODEPROVAL — Corporación para el Desarrollo de la Región de Los Ríos" loading="lazy">
+        <img src="assets/logos/codeproval.webp" decoding="async" alt="CODEPROVAL — Corporación para el Desarrollo de la Región de Los Ríos" title="CODEPROVAL — Corporación para el Desarrollo de la Región de Los Ríos" loading="lazy">
         <span>Corporación para el Desarrollo de la Región de Los Ríos</span>
       </li>
       <li>
-        <img src="assets/logos/cciv.png" alt="Cámara de Comercio e Industrias de Valdivia A.G." title="Cámara de Comercio e Industrias de Valdivia A.G." loading="lazy">
+        <img src="assets/logos/cciv.webp" decoding="async" alt="Cámara de Comercio e Industrias de Valdivia A.G." title="Cámara de Comercio e Industrias de Valdivia A.G." loading="lazy">
         <span>Cámara de Comercio e Industrias de Valdivia</span>
       </li>
       <li>
-        <img src="assets/logos/amr.png" alt="Asociación de Municipalidades de la Región de Los Ríos para el Manejo Sustentable de Residuos y la Gestión Ambiental" title="Asociación de Municipalidades de la Región de Los Ríos para el Manejo Sustentable de Residuos y la Gestión Ambiental" loading="lazy">
+        <img src="assets/logos/amr.webp" decoding="async" alt="Asociación de Municipalidades de la Región de Los Ríos para el Manejo Sustentable de Residuos y la Gestión Ambiental" title="Asociación de Municipalidades de la Región de Los Ríos para el Manejo Sustentable de Residuos y la Gestión Ambiental" loading="lazy">
         <span>Asociación de Municipalidades de Los Ríos</span>
       </li>
     </ul>
     <div class="aliados-fin">
-      <span class="aliados-fin-t">Iniciativa financiada por</span>
-      <span class="wordmark-lg">CORFO</span>
+      <div class="fin-grupo">
+        <span class="aliados-fin-t">Ejecuta</span>
+        <div class="fin-logos">
+          <img src="assets/logos/logo_CEDES.webp" width="843" height="150" loading="lazy" decoding="async" alt="Universidad San Sebastián — Centro de Economía para el Desarrollo Sostenible (CEDES)">
+          <img src="assets/logos/logo_vcm.webp" width="237" height="150" loading="lazy" decoding="async" alt="Vinculación con el Medio, Universidad San Sebastián">
+        </div>
+      </div>
       <span class="divider" aria-hidden="true"></span>
-      <span class="funder-txt">Instrumento <b>Viraliza Formación</b><br>Comité de Desarrollo Productivo Regional de Los Ríos</span>
+      <div class="fin-grupo">
+        <span class="aliados-fin-t">Financia</span>
+        <div class="fin-logos">
+          <span class="wordmark-lg">CORFO</span>
+          <span class="funder-txt">Instrumento <b>Viraliza Formación</b><br>Comité de Desarrollo Productivo Regional de Los Ríos</span>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -205,7 +216,7 @@
 <footer class="foot">
   <div class="wrap foot-in">
     <div>
-      <b>Impulso Emprendedor Verde Los Ríos</b>
+      <img class="foot-logo" src="assets/logos/logo-iev-dark.webp" width="400" height="174" alt="Impulso Emprendedor Verde Los Ríos" loading="lazy">
       <p>Programa de formación en capital natural para el emprendimiento regional.<br>Universidad San Sebastián · Viraliza Formación, Corfo.</p>
     </div>
     <nav>
@@ -213,11 +224,11 @@
       <a href="inscripcion.html">Inscripción</a>
       <a href="programa.html">Programa</a>
       <a href="material.html">Material</a>
-      <a href="speakers.html">Speakers</a>
+      <a href="equipo.html">Equipo</a>
     </nav>
   </div>
   <div class="wrap foot-legal">
-    <p>Agosto 2026 – Mayo 2027 · Región de Los Ríos, Chile</p>
+    <p>Enero – Julio 2027 · Región de Los Ríos, Chile</p>
   </div>
 </footer>
 
