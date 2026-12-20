@@ -6,11 +6,12 @@
 <title>Impulso Emprendedor Verde Los Ríos — Programa de Formación en Capital Natural</title>
 <meta name="description" content="Programa de formación gratuito en capital natural para emprendedores y emprendedoras de la Región de Los Ríos. 40 horas lectivas, 10 módulos presenciales en Valdivia. Viraliza Formación, Corfo.">
 <link rel="preload" href="assets/fonts/poppins-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261219d">
+<link rel="preload" href="assets/fonts/fraunces-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=20261220p">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/logos/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/logos/logo-iev-icon.png">
-<meta name="theme-color" content="#f4f1e9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#101613" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#14260f" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a1207" media="(prefers-color-scheme: dark)">
 </head>
 <body>
 
@@ -25,6 +26,8 @@
         <img class="brand-logo" src="assets/logos/logo-iev.webp" width="400" height="174" alt="Impulso Emprendedor Verde Los Ríos">
       </picture>
     </a>
+    <!-- "Postular" siempre visible en la barra en móvil (el del menú se oculta a ese tamaño) -->
+    <a class="btn btn-sm nav-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfC8859neKIXA-ncTpNapm50liJFfuN5uZvfTRwuFM40-1ucQ/viewform?usp=dialog" target="_blank" rel="noopener">Postular</a>
     <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
       <span></span><span></span><span></span>
     </button>
@@ -59,7 +62,11 @@
         <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfC8859neKIXA-ncTpNapm50liJFfuN5uZvfTRwuFM40-1ucQ/viewform?usp=dialog" target="_blank" rel="noopener">Postular al programa</a>
         <a class="btn btn-ghost" href="programa.html">Ver los 10 módulos</a>
       </div>
-      <p class="hero-date"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Primer módulo: <strong>sábado 20 de marzo de 2027</strong> · Valdivia</span></p>
+      <p class="hero-date">
+        <span class="hero-date-k">Primer módulo</span>
+        <time class="hero-date-d" datetime="2027-03-20">20 mar <i>2027</i></time>
+        <span class="hero-date-p">Sábado · Valdivia</span>
+      </p>
     </div>
 
     <!-- Fotografía conceptual: biodiversidad y capital natural. -->
@@ -101,11 +108,16 @@
 </section>
 
 <!-- ══════════════ RUTA DE LOS 10 MÓDULOS ══════════════ -->
-<section class="sec">
+<section class="sec deep" style="--wave-bottom:var(--sand-2)">
+  <div class="sec-deep-bg" aria-hidden="true"></div>
   <div class="wrap">
-    <p class="kicker">Sábados de marzo a junio de 2027</p>
-    <h2>La ruta del programa</h2>
-    <p class="sec-lead">Diez módulos progresivos de 4 horas, de los fundamentos del capital natural a la presentación de tu proyecto en el Demo Day.</p>
+    <div class="sec-head">
+      <div>
+        <p class="kicker">Sábados de marzo a junio de 2027</p>
+        <h2>La ruta del programa</h2>
+      </div>
+      <p class="sec-lead">Diez módulos progresivos de 4 horas, de los fundamentos del capital natural a la presentación de tu proyecto en el Demo Day.</p>
+    </div>
     <ol class="ruta">
       <li><span class="ruta-n">01</span><time>20 mar</time><b>Introducción al capital natural</b></li>
       <li><span class="ruta-n">02</span><time>3 abr</time><b>Base biofísica y territorio</b></li>
@@ -125,8 +137,13 @@
 <!-- ══════════════ ACCESO A LAS DEMÁS PESTAÑAS ══════════════ -->
 <section class="sec alt">
   <div class="wrap">
-    <p class="kicker">Explora el programa</p>
-    <h2>¿Qué quieres revisar?</h2>
+    <div class="sec-head">
+      <div>
+        <p class="kicker">Explora el programa</p>
+        <h2>¿Qué quieres revisar?</h2>
+      </div>
+      <p class="sec-lead">Toda la información de la convocatoria, ordenada en cuatro secciones.</p>
+    </div>
     <div class="navcards">
       <a class="navcard" href="inscripcion.html">
         <span class="navcard-top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span class="navcard-n">01</span></span>
@@ -156,6 +173,25 @@
   </div>
 </section>
 </main>
+
+<!-- ══════════ LLAMADO A POSTULAR (igual en inicio, programa, material y equipo) ══════════ -->
+<section class="cta-band" aria-labelledby="cta-band-t" style="--wave-top:var(--sand-2)">
+  <div class="wrap cta-band-in">
+    <div>
+      <p class="kicker">Convocatoria abierta</p>
+      <h2 id="cta-band-t">Postula al programa: es gratuito y tiene 35 cupos</h2>
+      <ul class="cta-band-facts">
+        <li><b>40</b> horas lectivas</li>
+        <li><b>10</b> sábados en Valdivia</li>
+        <li><b>$0</b> para el participante</li>
+      </ul>
+    </div>
+    <div class="cta-band-actions">
+      <a class="btn btn-lg" href="https://docs.google.com/forms/d/e/1FAIpQLSfC8859neKIXA-ncTpNapm50liJFfuN5uZvfTRwuFM40-1ucQ/viewform?usp=dialog" target="_blank" rel="noopener">Postular ahora</a>
+      <a class="btn btn-ghost" href="inscripcion.html">Ver requisitos y bases</a>
+    </div>
+  </div>
+</section>
 
 <!-- ══════════ ENTIDADES ASOCIADAS (idéntica en las 5 páginas) ══════════
      Si cambia una institución, actualízala en los cinco archivos. -->
@@ -253,13 +289,6 @@
       <img class="foot-logo" src="assets/logos/logo-iev-dark.webp" width="400" height="174" alt="Impulso Emprendedor Verde Los Ríos" loading="lazy">
       <p>Programa de formación en capital natural para el emprendimiento regional.<br>Universidad San Sebastián · Viraliza Formación, Corfo.</p>
     </div>
-    <nav>
-      <a href="index.html">Inicio</a>
-      <a href="inscripcion.html">Inscripción</a>
-      <a href="programa.html">Programa</a>
-      <a href="material.html">Material</a>
-      <a href="equipo.html">Equipo</a>
-    </nav>
     <div class="foot-contact">
       <span class="foot-contact-t">Contacto</span>
       <a href="mailto:impulsoemprendedorlosrios@gmail.com">

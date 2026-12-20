@@ -139,3 +139,116 @@ arriba.addEventListener('click', () => {
 const verBoton = () => arriba.classList.toggle('show', window.scrollY > 700);
 verBoton();
 window.addEventListener('scroll', verBoton, { passive: true });
+
+// 5. La ruta de los 10 módulos como un río (portada).
+// Traza un cauce que serpentea entre las paradas y se va llenando de agua
+// a medida que la persona baja. Sin JS se ven los tramos punteados del CSS.
+const ruta = document.querySelector('.ruta');
+if (ruta && 'SVGElement' in window) {
+  const NS = 'http://www.w3.org/2000/svg';
+  const paradas = [...ruta.querySelectorAll('li')];
+  ruta.classList.add('has-river');
+
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('class', 'ruta-river');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.innerHTML =
+    '<defs><linearGradient id="river-grad" gradientUnits="userSpaceOnUse">' +
+    '<stop offset="0" stop-color="#cfe38a"/><stop offset=".55" stop-color="#8db33c"/><stop offset="1" stop-color="#7cc6dc"/>' +
+    '</linearGradient>' +
+    '<mask id="river-mask" maskUnits="userSpaceOnUse" x="-50" y="-50" width="5000" height="5000">' +
+    '<path fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/></mask></defs>' +
+    '<path class="river-bed"/><path class="river-water"/><path class="river-shine" mask="url(#river-mask)"/>';
+  ruta.prepend(svg);
+  const [mascara, cauce, agua, brillo] = svg.querySelectorAll('path');
+  const grad = svg.querySelector('linearGradient');
+
+  let largo = 0;
+  let hitos = []; // fracción del recorrido en la que el río alcanza cada parada
+
+  // centro de cada hoja numerada, relativo a la lista
+  const puntos = () => {
+    const base = ruta.getBoundingClientRect();
+    return paradas.map((li) => {
+      const r = li.querySelector('.ruta-n').getBoundingClientRect();
+      return [r.left - base.left + r.width / 2, r.top - base.top + r.height / 2];
+    });
+  };
+
+  // curva suave (Catmull-Rom) con meandros: entre cada par de paradas se
+  // agrega un punto desplazado hacia un lado, alternando la orilla
+  let ancho = 0;
+  const trazar = (pts) => {
+    const conMeandros = [];
+    pts.forEach((p, i) => {
+      conMeandros.push(p);
+      const q = pts[i + 1];
+      if (!q) return;
+      const dx = q[0] - p[0], dy = q[1] - p[1];
+      const d = Math.hypot(dx, dy) || 1;
+      // cambio de fila con el texto bajo la hoja: el río rodea el texto por el borde
+      if (Math.abs(dy) > Math.abs(dx) * 2 && ancho > 520) {
+        const borde = p[0] > ancho / 2 ? ancho + 6 : -18;
+        conMeandros.push([borde, (p[1] + q[1]) / 2]);
+        return;
+      }
+      const amp = Math.min(26, d * 0.16) * (i % 2 ? 1 : -1);
+      conMeandros.push([(p[0] + q[0]) / 2 - (dy / d) * amp, (p[1] + q[1]) / 2 + (dx / d) * amp]);
+    });
+    const P = conMeandros;
+    let d = `M${P[0][0]} ${P[0][1]}`;
+    const segmentos = [];
+    for (let i = 0; i < P.length - 1; i++) {
+      const p0 = P[i - 1] || P[i], p1 = P[i], p2 = P[i + 1], p3 = P[i + 2] || p2;
+      const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+      const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+      d += ` C${c1[0]} ${c1[1]} ${c2[0]} ${c2[1]} ${p2[0]} ${p2[1]}`;
+      segmentos.push(d);
+    }
+    return { d, segmentos };
+  };
+
+  const medir = () => {
+    const pts = puntos();
+    ancho = ruta.getBoundingClientRect().width;
+    const { d, segmentos } = trazar(pts);
+    [mascara, cauce, agua, brillo].forEach((p) => p.setAttribute('d', d));
+    const b = ruta.getBoundingClientRect();
+    grad.setAttribute('x1', 0); grad.setAttribute('y1', 0);
+    grad.setAttribute('x2', b.width); grad.setAttribute('y2', b.height);
+    largo = agua.getTotalLength();
+    agua.style.strokeDasharray = mascara.style.strokeDasharray = `${largo} ${largo}`;
+    // cada parada real está en los segmentos pares (los impares son meandros)
+    const tmp = document.createElementNS(NS, 'path');
+    svg.appendChild(tmp);
+    hitos = pts.map((_, i) => {
+      if (i === 0) return 0;
+      tmp.setAttribute('d', segmentos[i * 2 - 1]);
+      return tmp.getTotalLength() / largo;
+    });
+    tmp.remove();
+    avanzar();
+  };
+
+  const avanzar = () => {
+    let t = 1;
+    if (!quieto) {
+      const r = ruta.getBoundingClientRect();
+      const vh = window.innerHeight;
+      // empieza cuando la ruta asoma y termina cuando su final pasa el 60% de la pantalla
+      t = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.25)));
+    }
+    agua.style.strokeDashoffset = mascara.style.strokeDashoffset = String(largo * (1 - t));
+    paradas.forEach((li, i) => li.classList.toggle('reached', hitos[i] <= t + 0.001));
+  };
+
+  let pendiente = false;
+  window.addEventListener('scroll', () => {
+    if (pendiente) return;
+    pendiente = true;
+    requestAnimationFrame(() => { avanzar(); pendiente = false; });
+  }, { passive: true });
+  window.addEventListener('resize', medir);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(medir);
+  medir();
+}
