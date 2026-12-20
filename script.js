@@ -17,53 +17,52 @@ menu.addEventListener('click', (e) => {
 });
 
 // ── Repositorio de módulos (material.html) ────────────────────────
-// Cada módulo con data-video muestra la miniatura de YouTube y un botón
-// de reproducción. El iframe se carga sólo al pulsarlo, así la página no
-// pide nada a YouTube mientras nadie vea el video.
-document.querySelectorAll('.mod').forEach((mod) => {
-  const box = mod.querySelector('.video');
-  const id = (box && box.dataset.video || '').trim();
-  const title = (box && box.dataset.title) || 'este módulo';
-
-  if (id) {
-    box.style.backgroundImage = `url(https://img.youtube.com/vi/${id}/hqdefault.jpg)`;
-
-    const play = document.createElement('button');
-    play.type = 'button';
-    play.className = 'video-play';
-    play.setAttribute('aria-label', `Reproducir la grabación de ${title}`);
-    box.appendChild(play);
-
-    play.addEventListener('click', () => {
-      const frame = document.createElement('iframe');
-      frame.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
-      frame.title = `Grabación de ${title}`;
-      frame.allow = 'accelerometer; autoplay; encrypted-media; picture-in-picture';
-      frame.allowFullscreen = true;
-      box.replaceChildren(frame);
-      box.style.backgroundImage = 'none';
-    });
-  }
-
-  // "Próximamente" pasa a "Disponible" en cuanto haya video o archivos.
+// "Próximamente" pasa a "Disponible" en cuanto el módulo tiene al menos
+// un archivo publicado en su <ul class="files">.
+const mods = document.querySelectorAll('.mod');
+let done = 0;
+mods.forEach((mod) => {
+  if (!mod.querySelector('.files li')) return;
+  done += 1;
   const badge = mod.querySelector('.badge');
-  const hasFiles = !!mod.querySelector('.files li');
-  if (badge && (id || hasFiles)) {
+  if (badge) {
     badge.textContent = 'Disponible';
     badge.classList.add('on');
   }
 });
 
+// Presentaciones en Google Drive: el visor (iframe) se crea recién cuando
+// alguien pulsa "Ver presentación", para no cargar 10 visores al abrir la página.
+document.addEventListener('click', (e) => {
+  const boton = e.target.closest('.deck-ver');
+  if (!boton) return;
+  const id = boton.dataset.drive || '';
+  if (!/^[\w-]{10,}$/.test(id)) return; // ID vacío o con formato inválido
+  const deck = boton.closest('.deck');
+  let marco = deck.querySelector('.deck-frame');
+  if (!marco) {
+    marco = document.createElement('div');
+    marco.className = 'deck-frame';
+    marco.id = `visor-${id}`;
+    const iframe = document.createElement('iframe');
+    iframe.src = `https://drive.google.com/file/d/${id}/preview`;
+    iframe.title = deck.querySelector('.deck-name')?.textContent.trim() || 'Presentación';
+    iframe.allow = 'fullscreen';
+    iframe.allowFullscreen = true;
+    marco.appendChild(iframe);
+    deck.appendChild(marco);
+    boton.setAttribute('aria-controls', marco.id);
+  } else {
+    marco.hidden = !marco.hidden;
+  }
+  const abierto = !marco.hidden;
+  boton.setAttribute('aria-expanded', String(abierto));
+  boton.textContent = abierto ? 'Ocultar presentación' : 'Ver presentación';
+});
+
 // Contador de módulos publicados.
 const counter = document.getElementById('repo-count');
-if (counter) {
-  const mods = document.querySelectorAll('.mod');
-  const done = [...mods].filter((m) => {
-    const box = m.querySelector('.video');
-    return (box && box.dataset.video || '').trim() || m.querySelector('.files li');
-  }).length;
-  counter.textContent = `${done} de ${mods.length}`;
-}
+if (counter) counter.textContent = `${done} de ${mods.length}`;
 
 // ── Detalles visuales ─────────────────────────────────────────────
 // Todo lo de aquí abajo es decorativo: si el JS no corre, o si la

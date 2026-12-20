@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Material — Impulso Emprendedor Verde Los Ríos</title>
-<meta name="description" content="Repositorio del programa: grabación en video y archivos descargables de cada uno de los 10 módulos de formación en capital natural.">
+<meta name="description" content="Repositorio del programa: presentaciones descargables de cada uno de los 10 módulos de formación en capital natural.">
 <link rel="preload" href="assets/fonts/poppins-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=20261219d">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/logos/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/logos/logo-iev-icon.png">
 <meta name="theme-color" content="#f4f1e9" media="(prefers-color-scheme: light)">
@@ -34,7 +34,11 @@
       <a href="programa.html">Programa</a>
       <a class="active" aria-current="page" href="material.html">Material</a>
       <a href="equipo.html">Equipo</a>
-      <a class="btn btn-sm" href="#ENLACE_FORMULARIO_POSTULACION" target="_blank" rel="noopener">Postular</a>
+      <a class="btn btn-sm" href="https://docs.google.com/forms/d/e/1FAIpQLSfC8859neKIXA-ncTpNapm50liJFfuN5uZvfTRwuFM40-1ucQ/viewform?usp=dialog" target="_blank" rel="noopener">Postular</a>
+      <span class="menu-social">
+        <a class="social" href="https://www.instagram.com/impulso_emprendedorlr" target="_blank" rel="noopener" title="Instagram: @impulso_emprendedorlr"><span class="social-ico logo-ig"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></span><span class="social-txt">Instagram</span></a>
+        <a class="social" href="mailto:impulsoemprendedorlosrios@gmail.com" title="impulsoemprendedorlosrios@gmail.com"><span class="social-ico logo-mail"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span><span class="social-txt">Correo</span></a>
+      </span>
     </nav>
   </div>
 </header>
@@ -45,7 +49,7 @@
   <div class="wrap">
     <p class="kicker">03 — Material</p>
     <h1>Material de los módulos</h1>
-    <p class="lead">Grabación en video y archivos descargables de cada sesión. El material de cada módulo se publica aquí una vez dictada la clase.</p>
+    <p class="lead">Presentaciones descargables de cada sesión. La presentación de cada módulo se publica aquí una vez dictada la clase.</p>
   </div>
 </section>
 
@@ -57,17 +61,7 @@
       CÓMO PUBLICAR EL MATERIAL DE UN MÓDULO
       ══════════════════════════════════════════════════════════════
 
-      1) VIDEO — pega el ID del video de YouTube dentro de data-video.
-         El ID es lo que va después de "v=" en la URL:
-         https://www.youtube.com/watch?v=AbC123xyZ  →  data-video="AbC123xyZ"
-
-           <div class="video" data-video="AbC123xyZ" data-title="Módulo 1"></div>
-
-         Si lo dejas vacío (data-video=""), se muestra el aviso de
-         "próximamente". El video no se carga hasta que alguien pulsa
-         reproducir, así la página se mantiene liviana.
-
-      2) ARCHIVOS — agrega un <li> por archivo dentro de <ul class="files">.
+      1) PRESENTACIÓN — agrega un <li> por archivo dentro de <ul class="files">.
          Deja los archivos en la carpeta assets/modulos/.
 
            <li><a class="file" href="assets/modulos/m1-presentacion.pdf" download>
@@ -80,8 +74,30 @@
          Para un enlace externo (una lectura, un sitio web) usa LINK
          y quita el atributo "download".
 
+      2) PRESENTACIÓN EN GOOGLE DRIVE — en Drive, comparte el PDF como
+         "Cualquier persona con el enlace · Lector" y copia su ID: es la
+         parte del enlace entre /d/ y /view
+         (https://drive.google.com/file/d/ESTE_ES_EL_ID/view).
+         Pega este <li> dentro de <ul class="files"> y reemplaza ID_DEL_ARCHIVO
+         en los tres lugares:
+
+           <li class="deck">
+             <div class="deck-bar">
+               <span class="file-t">PDF</span>
+               <span class="deck-name">Presentación del módulo</span>
+               <span class="deck-actions">
+                 <button type="button" class="deck-btn deck-ver" data-drive="ID_DEL_ARCHIVO" aria-expanded="false">Ver presentación</button>
+                 <a class="deck-btn" href="https://drive.google.com/file/d/ID_DEL_ARCHIVO/view" target="_blank" rel="noopener">Abrir en Drive</a>
+                 <a class="deck-btn" href="https://drive.google.com/uc?export=download&amp;id=ID_DEL_ARCHIVO">Descargar</a>
+               </span>
+             </div>
+           </li>
+
+         El visor se carga solo cuando alguien pulsa "Ver presentación",
+         así la página sigue liviana aunque los 10 módulos tengan material.
+
       3) La etiqueta "Próximamente" cambia sola a "Disponible" en cuanto
-         el módulo tenga un video o al menos un archivo.
+         el módulo tenga al menos un archivo publicado.
       ══════════════════════════════════════════════════════════════
     -->
 
@@ -101,8 +117,19 @@
           </div>
           <span class="badge">Próximamente</span>
         </div>
-        <div class="video" data-video="" data-title="Módulo 1"></div>
-        <ul class="files"></ul>
+        <ul class="files">
+          <li class="deck">
+            <div class="deck-bar">
+              <span class="file-t">PDF</span>
+              <span class="deck-name">Presentación del módulo</span>
+              <span class="deck-actions">
+                <button type="button" class="deck-btn deck-ver" data-drive="1uJn9g1jQB0w942b0c5q3A5sFsewg83JA" aria-expanded="false">Ver presentación</button>
+                <a class="deck-btn" href="https://drive.google.com/file/d/1uJn9g1jQB0w942b0c5q3A5sFsewg83JA/view" target="_blank" rel="noopener">Abrir en Drive</a>
+                <a class="deck-btn" href="https://drive.google.com/uc?export=download&amp;id=1uJn9g1jQB0w942b0c5q3A5sFsewg83JA">Descargar</a>
+              </span>
+            </div>
+          </li>
+        </ul>
       </article>
 
       <article class="mod" id="modulo-2">
@@ -114,7 +141,6 @@
           </div>
           <span class="badge">Próximamente</span>
         </div>
-        <div class="video" data-video="" data-title="Módulo 2"></div>
         <ul class="files"></ul>
       </article>
 
@@ -127,7 +153,6 @@
           </div>
           <span class="badge">Próximamente</span>
         </div>
-        <div class="video" data-video="" data-title="Módulo 3"></div>
         <ul class="files"></ul>
       </article>
 
@@ -140,7 +165,6 @@
           </div>
           <span class="badge">Próximamente</span>
         </div>
-        <div class="video" data-video="" data-title="Módulo 4"></div>
         <ul class="files"></ul>
       </article>
 
@@ -153,7 +177,6 @@
           </div>
           <span class="badge">Próximamente</span>
         </div>
-        <div class="video" data-video="" data-title="Módulo 5"></div>
         <ul class="files"></ul>
       </article>
 
@@ -166,7 +189,6 @@
           </div>
           <span class="badge">Próximamente</span>
         </div>
-        <div class="video" data-video="" data-title="Módulo 6"></div>
         <ul class="files"></ul>
       </article>
 
@@ -179,7 +201,6 @@
           </div>
           <span class="badge">Próximamente</span>
         </div>
-        <div class="video" data-video="" data-title="Módulo 7"></div>
         <ul class="files"></ul>
       </article>
 
@@ -188,11 +209,10 @@
           <span class="m-num">08</span>
           <div class="mod-titles">
             <h2>Finanzas e Inversión para Proyectos con Enfoque en Naturaleza</h2>
-            <p class="mod-date">Sáb 29 may 2027 · 4 h lectivas · Ricardo Labbé</p>
+            <p class="mod-date">Sáb 29 may 2027 · 4 h lectivas · Rodrigo Labbé</p>
           </div>
           <span class="badge">Próximamente</span>
         </div>
-        <div class="video" data-video="" data-title="Módulo 8"></div>
         <ul class="files"></ul>
       </article>
 
@@ -205,7 +225,6 @@
           </div>
           <span class="badge">Próximamente</span>
         </div>
-        <div class="video" data-video="" data-title="Módulo 9"></div>
         <ul class="files"></ul>
       </article>
 
@@ -218,7 +237,6 @@
           </div>
           <span class="badge">Próximamente</span>
         </div>
-        <div class="video" data-video="" data-title="Módulo 10"></div>
         <ul class="files"></ul>
       </article>
 
@@ -258,55 +276,73 @@
     <p class="aliados-sub">Organizaciones con compromiso formal de colaboración en la difusión, convocatoria y ejecución del programa.</p>
     <ul class="aliados-logos">
       <li>
-        <img src="assets/logos/uss.webp" decoding="async" alt="Universidad San Sebastián" title="Universidad San Sebastián" loading="lazy">
-        <span>Universidad San Sebastián</span>
+        <a href="https://www.uss.cl/" target="_blank" rel="noopener">
+          <img src="assets/logos/uss.svg" width="131" height="44" style="--h:44px" decoding="async" alt="Universidad San Sebastián" title="Universidad San Sebastián" loading="lazy">
+          <span>Universidad San Sebastián</span>
+        </a>
       </li>
       <li>
-        <img src="assets/logos/cecs.webp" decoding="async" alt="CECs — Centro de Estudios Científicos" title="CECs — Centro de Estudios Científicos" loading="lazy">
-        <span>Centro de Estudios Científicos</span>
+        <a href="http://www.cecs.cl/" target="_blank" rel="noopener">
+          <img src="assets/logos/cecs.webp" width="89" height="50" style="--h:50px" decoding="async" alt="CECs — Centro de Estudios Científicos" title="CECs — Centro de Estudios Científicos" loading="lazy">
+          <span>Centro de Estudios Científicos</span>
+        </a>
       </li>
       <li>
-        <img src="assets/logos/infor.webp" decoding="async" alt="INFOR — Instituto Forestal" title="INFOR — Instituto Forestal" loading="lazy">
-        <span>Instituto Forestal (INFOR)</span>
+        <a href="https://www.infor.cl/" target="_blank" rel="noopener">
+          <img src="assets/logos/infor.webp" width="51" height="60" style="--h:60px" decoding="async" alt="INFOR — Instituto Forestal" title="INFOR — Instituto Forestal" loading="lazy">
+          <span>Instituto Forestal (INFOR)</span>
+        </a>
       </li>
       <li>
-        <img src="assets/logos/sernatur.webp" decoding="async" alt="SERNATUR — Servicio Nacional de Turismo" title="SERNATUR — Servicio Nacional de Turismo" loading="lazy">
-        <span>Servicio Nacional de Turismo</span>
+        <a href="https://www.sernatur.cl/" target="_blank" rel="noopener">
+          <img src="assets/logos/sernatur.webp" width="61" height="60" style="--h:60px" decoding="async" alt="SERNATUR — Servicio Nacional de Turismo" title="SERNATUR — Servicio Nacional de Turismo" loading="lazy">
+          <span>Servicio Nacional de Turismo</span>
+        </a>
       </li>
       <li>
-        <img src="assets/logos/arauco.webp" decoding="async" alt="ARAUCO" title="ARAUCO" loading="lazy">
-        <span>ARAUCO</span>
+        <a href="https://arauco.com/" target="_blank" rel="noopener">
+          <img src="assets/logos/arauco.webp" width="150" height="25" style="--h:25px" decoding="async" alt="ARAUCO" title="ARAUCO" loading="lazy">
+          <span>ARAUCO</span>
+        </a>
       </li>
       <li>
-        <img src="assets/logos/saval.webp" decoding="async" alt="SAVAL — Sociedad Agrícola y Ganadera de la Región de Los Ríos" title="SAVAL — Sociedad Agrícola y Ganadera de la Región de Los Ríos" loading="lazy">
-        <span>Soc. Agrícola y Ganadera de Los Ríos</span>
+        <a href="https://savalfg.cl/" target="_blank" rel="noopener">
+          <img src="assets/logos/saval.webp" width="80" height="55" style="--h:55px" decoding="async" alt="SAVAL — Sociedad Agrícola y Ganadera de la Región de Los Ríos" title="SAVAL — Sociedad Agrícola y Ganadera de la Región de Los Ríos" loading="lazy">
+          <span>Soc. Agrícola y Ganadera de Los Ríos</span>
+        </a>
       </li>
       <li>
-        <img src="assets/logos/codeproval.webp" decoding="async" alt="CODEPROVAL — Corporación para el Desarrollo de la Región de Los Ríos" title="CODEPROVAL — Corporación para el Desarrollo de la Región de Los Ríos" loading="lazy">
-        <span>Corporación para el Desarrollo de la Región de Los Ríos</span>
+        <a href="https://www.codeproval.cl/" target="_blank" rel="noopener">
+          <img src="assets/logos/codeproval.webp" width="150" height="29" style="--h:29px" decoding="async" alt="CODEPROVAL — Corporación para el Desarrollo de la Región de Los Ríos" title="CODEPROVAL — Corporación para el Desarrollo de la Región de Los Ríos" loading="lazy">
+          <span>Corporación para el Desarrollo de la Región de Los Ríos</span>
+        </a>
       </li>
       <li>
-        <img src="assets/logos/cciv.webp" decoding="async" alt="Cámara de Comercio e Industrias de Valdivia A.G." title="Cámara de Comercio e Industrias de Valdivia A.G." loading="lazy">
-        <span>Cámara de Comercio e Industrias de Valdivia</span>
+        <a href="https://www.cciv.cl/" target="_blank" rel="noopener">
+          <img src="assets/logos/cciv.webp" width="59" height="60" style="--h:60px" decoding="async" alt="Cámara de Comercio e Industrias de Valdivia A.G." title="Cámara de Comercio e Industrias de Valdivia A.G." loading="lazy">
+          <span>Cámara de Comercio e Industrias de Valdivia</span>
+        </a>
       </li>
       <li>
-        <img src="assets/logos/amr.webp" decoding="async" alt="Asociación de Municipalidades de la Región de Los Ríos para el Manejo Sustentable de Residuos y la Gestión Ambiental" title="Asociación de Municipalidades de la Región de Los Ríos para el Manejo Sustentable de Residuos y la Gestión Ambiental" loading="lazy">
-        <span>Asociación de Municipalidades de Los Ríos</span>
+        <a href="https://asociacionlosrios.cl/" target="_blank" rel="noopener">
+          <img src="assets/logos/amr.webp" width="145" height="30" style="--h:30px" decoding="async" alt="Asociación de Municipalidades de la Región de Los Ríos para el Manejo Sustentable de Residuos y la Gestión Ambiental" title="Asociación de Municipalidades de la Región de Los Ríos para el Manejo Sustentable de Residuos y la Gestión Ambiental" loading="lazy">
+          <span>Asociación de Municipalidades de Los Ríos</span>
+        </a>
       </li>
     </ul>
     <div class="aliados-fin">
       <div class="fin-grupo">
         <span class="aliados-fin-t">Ejecuta</span>
         <div class="fin-logos">
-          <img src="assets/logos/logo_CEDES.webp" width="843" height="150" loading="lazy" decoding="async" alt="Universidad San Sebastián — Centro de Economía para el Desarrollo Sostenible (CEDES)">
-          <img src="assets/logos/logo_vcm.webp" width="237" height="150" loading="lazy" decoding="async" alt="Vinculación con el Medio, Universidad San Sebastián">
+          <a href="https://www.uss.cl/centros/centro-de-economia-para-el-desarrollo-sostenible/" target="_blank" rel="noopener"><img src="assets/logos/logo_CEDES.webp" width="843" height="150" loading="lazy" decoding="async" alt="Universidad San Sebastián — Centro de Economía para el Desarrollo Sostenible (CEDES)"></a>
+          <a href="https://vcm.uss.cl/" target="_blank" rel="noopener"><img src="assets/logos/logo_vcm.webp" width="237" height="150" loading="lazy" decoding="async" alt="Vinculación con el Medio, Universidad San Sebastián"></a>
         </div>
       </div>
       <span class="divider" aria-hidden="true"></span>
       <div class="fin-grupo">
         <span class="aliados-fin-t">Financia</span>
         <div class="fin-logos">
-          <span class="wordmark-lg">CORFO</span>
+          <a href="https://www.corfo.gob.cl/" target="_blank" rel="noopener"><img src="assets/logos/corfo.webp" width="274" height="89" loading="lazy" decoding="async" alt="Corfo"></a>
           <span class="funder-txt">Instrumento <b>Viraliza Formación</b><br>Comité de Desarrollo Productivo Regional de Los Ríos</span>
         </div>
       </div>
@@ -335,6 +371,17 @@
       <a href="material.html">Material</a>
       <a href="equipo.html">Equipo</a>
     </nav>
+    <div class="foot-contact">
+      <span class="foot-contact-t">Contacto</span>
+      <a href="mailto:impulsoemprendedorlosrios@gmail.com">
+        <span class="foot-ico logo-mail"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span>
+        impulsoemprendedorlosrios@gmail.com
+      </a>
+      <a href="https://www.instagram.com/impulso_emprendedorlr" target="_blank" rel="noopener">
+        <span class="foot-ico logo-ig"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></span>
+        @impulso_emprendedorlr<span class="sr-only"> en Instagram</span>
+      </a>
+    </div>
   </div>
   <div class="wrap foot-legal">
     <p>Enero – Julio 2027 · Región de Los Ríos, Chile</p>
